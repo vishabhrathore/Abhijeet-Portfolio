@@ -195,7 +195,7 @@ const Hero = () => (
       className="mb-5 sm:mb-8 z-10 text-center"
     >
       <span className="inline-block px-3 py-1.5 sm:px-4 border border-ink/20 rounded-full text-[10px] sm:text-xs font-medium uppercase tracking-widest text-mid-gray">
-        Cloud / DevOps Engineer · 2.9+ Years
+        Cloud / DevOps Engineer · 3.5+ Years
       </span>
     </motion.div>
 
@@ -283,7 +283,7 @@ const About = () => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         let start = 0;
-        const end = 2.9, duration = 1500;
+        const end = 3.5, duration = 1500;
         const increment = end / (duration / 16);
         const timer = setInterval(() => {
           start += increment;
@@ -303,7 +303,7 @@ const About = () => {
         {/* Left: counter + stat cards */}
         <motion.div initial={{ x: -40, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }}
           viewport={{ once: true }} transition={{ duration: 0.6 }} className="md:col-span-4 relative">
-          <div className="absolute -top-8 -left-4 text-[8rem] sm:text-[12rem] font-display font-bold text-ink/5 leading-tight select-none">2.9+</div>
+          <div className="absolute -top-8 -left-4 text-[8rem] sm:text-[12rem] font-display font-bold text-ink/5 leading-tight select-none">3.5+</div>
           <div className="relative">
             <h2 className="text-6xl sm:text-7xl md:text-8xl font-display font-bold text-ink leading-tight">
               {count.toFixed(1)}+
@@ -429,13 +429,9 @@ const Experience = () => {
             transition={{ delay: 0.3, duration: 0.8 }} className="h-1 bg-accent rounded-full" />
         </div>
 
-        <div className="relative pl-6 sm:pl-8">
-          <motion.div initial={{ height: 0 }} whileInView={{ height: "100%" }} viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeInOut" }} className="timeline-line" />
-
+        <div className="relative">
           <motion.div initial={{ y: 30, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }} className="relative mb-12">
-            <div className="timeline-dot top-[38px] sm:top-[42px]" />
             <motion.div whileHover={{ x: 2 }}
               className="p-5 sm:p-8 border border-light-border rounded-xl bg-white shadow-sm hover:shadow-lg transition-all duration-300">
 

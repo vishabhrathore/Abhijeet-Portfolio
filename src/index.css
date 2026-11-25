@@ -39,11 +39,3 @@
   pointer-events: none;
   background-image: url("https://grainy-gradients.vercel.app/noise.svg");
 }
-
-.timeline-line {
-  @apply absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-accent/50 via-light-border to-light-border/20;
-}
-
-.timeline-dot {
-  @apply absolute left-[-5px] w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-accent/10 shadow-[0_0_15px_rgba(0,87,255,0.4)];
-}
