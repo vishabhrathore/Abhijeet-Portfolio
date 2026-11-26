@@ -9,7 +9,7 @@ import {
   Mail, Phone, MapPin, Linkedin, ChevronDown, ExternalLink,
   Cpu, Layers, Container, Workflow, Settings, Lock, BarChart3,
   RefreshCw, Send, Loader2, Menu, X, Zap, TrendingDown, Activity,
-  DollarSign, Shield, GitMerge, Boxes, ServerCrash,
+  DollarSign, Shield, GitMerge, Boxes, ServerCrash, Sun, Moon,
 } from "lucide-react";
 import React, { useEffect, useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
@@ -106,6 +106,11 @@ const ParallaxHero = () => {
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const navItems = ["About", "Experience", "Skills", "Awards", "Contact"];
 
   useEffect(() => {
@@ -119,6 +124,14 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((current) => current === "light" ? "dark" : "light");
+
   return (
     <>
       <motion.nav
@@ -129,7 +142,7 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
           <div className="text-xl md:text-2xl font-display font-bold tracking-tight">AS</div>
-          <div className="hidden md:flex gap-8">
+          <div className="hidden md:flex gap-8 items-center">
             {navItems.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`}
                 className="relative group text-sm font-medium uppercase tracking-widest overflow-hidden">
@@ -138,14 +151,33 @@ const Navbar = () => {
                 <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-accent transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              className="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center text-ink bg-white/70 hover:border-accent hover:text-accent transition-all"
+            >
+              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
           </div>
-          <button
-            className="md:hidden p-2 rounded-sm border border-ink/10 hover:border-accent transition-colors"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            {/* Theme toggle button */}
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === "light" ? <Moon size={18} className="text-ink" /> : <Sun size={18} className="text-ink" />}
+            </button>
+            <button
+              className="md:hidden p-2 rounded-sm border border-ink/10 hover:border-accent transition-colors"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </motion.nav>
 
